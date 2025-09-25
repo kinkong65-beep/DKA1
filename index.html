@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DKA Protocol Interactive Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #d32f2f;
+            text-align: center;
+            border-bottom: 3px solid #d32f2f;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #1976d2;
+            margin-top: 25px;
+        }
+        .question-box {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #1976d2;
+        }
+        .action-box {
+            background-color: #fff3e0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ff9800;
+        }
+        .critical-box {
+            background-color: #ffebee;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #d32f2f;
+        }
+        .success-box {
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4caf50;
+        }
+        button {
+            background-color: #1976d2;
+            color: white;
+            padding: 12px 24px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #1565c0;
+        }
+        .yes-btn {
+            background-color: #4caf50;
+        }
+        .yes-btn:hover {
+            background-color: #388e3c;
+        }
+        .no-btn {
+            background-color: #f44336;
+        }
+        .no-btn:hover {
+            background-color: #d32f2f;
+        }
+        .reset-btn {
+            background-color: #ff9800;
+            margin-top: 20px;
+        }
+        .reset-btn:hover {
+            background-color: #f57c00;
+        }
+        .hidden {
+            display: none;
+        }
+        ul {
+            line-height: 1.8;
+        }
+        .dose-calc {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .phone {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>DKA PROTOCOL INTERACTIVE GUIDE</h1>
+        
+        <div id="start" class="section">
+            <div class="action-box">
+                <h2>IMMEDIATE ACTIONS - Do ALL Now:</h2>
+                <ul>
+                    <li>Order STAT: BHB, VBG, BMP, CBC, lipase, troponin, A1c, pregnancy test</li>
+                    <li>Start 2L NS or LR over 2 hours</li>
+                    <li><strong>CRITICAL: Give SubQ glargine NOW</strong>
+                        <div class="dose-calc">
+                            Standard: 0.25-0.3 units/kg<br>
+                            Renal (GFR <30): 0.15 units/kg
+                        </div>
+                    </li>
+                    <li>Open EPIC DKA/HHS orderset</li>
+                </ul>
+            </div>
+            
+            <div class="question-box">
+                <h3>Does patient meet ALL three DKA criteria?</h3>
+                <ul>
+                    <li>Glucose ≥200 mg/dL (or <200 if on SGLT2 inhibitor)</li>
+                    <li>Ketosis: BHB ≥3.0 mmol/L OR urine ketones >2+</li>
+                    <li>Acidosis: pH <7.3 OR bicarbonate <18 mmol/L</li>
+                </ul>
+                <button class="yes-btn" onclick="showSection('severity')">YES - This is DKA</button>
+                <button class="no-btn" onclick="showSection('not-dka')">NO - Not DKA</button>
+            </div>
+        </div>
+
+        <div id="not-dka" class="section hidden">
+            <div class="success-box">
+                <h2>Non-DKA Hyperglycemia Management</h2>
+                <ul>
+                    <li>Give glargine 0.25 units/kg SubQ (if not already given)</li>
+                    <li>Lispro 0.05 units/kg TID with meals</li>
+                    <li>Correction scale 2:50 AC/HS</li>
+                    <li>Place routine diabetes consult</li>
+                </ul>
+                <strong>Disposition:</strong><br>
+                • New to insulin: Admit for education<br>
+                • Known diabetic with supplies: Can discharge with follow-up
+            </div>
+            <button class="reset-btn" onclick="reset()">Start Over</button>
+        </div>
+
+        <div id="severity" class="section hidden">
+            <div class="question-box">
+                <h2>SEVERITY CHECK #1</h2>
+                <h3>Does patient have ANY of these SEVERE criteria?</h3>
+                <ul>
+                    <li>pH <7.1</li>
+                    <li>Bicarbonate <10 mmol/L</li>
+                    <li>Altered mental status/confusion</li>
+                    <li>PREGNANT (any trimester)</li>
+                    <li>Organ failure</li>
+                    <li>MI, stroke, or sepsis</li>
+                    <li>Serum osmolality >320 (HHS)</li>
+                    <li>Weight >150 kg</li>
+                </ul>
+                <button class="yes-btn" onclick="showSection('icu-pathway')">YES - Go to ICU</button>
+                <button class="no-btn" onclick="showSection('moderate-check')">NO - Check moderate criteria</button>
+            </div>
+        </div>
+
+        <div id="moderate-check" class="section hidden">
+            <div class="question-box">
+                <h2>SEVERITY CHECK #2</h2>
+                <h3>Does patient have ALL of these MODERATE criteria?</h3>
+                <ul>
+                    <li>pH 7.1-7.2</li>
+                    <li>Bicarbonate 10-14 mmol/L</li>
+                    <li>Mentally alert</li>
+                    <li>Hemodynamically stable</li>
+                </ul>
+                <button class="yes-btn" onclick="showSection('moderate-pathway')">YES - Moderate DKA</button>
+                <button class="no-btn" onclick="showSection('mild-pathway')">NO - Mild DKA</button>
+            </div>
+        </div>
+
+        <div id="icu-pathway" class="section hidden">
+            <div class="critical-box">
+                <h2>ICU MANAGEMENT - SEVERE DKA</h2>
+                <h3>STEP 1: Check Potassium FIRST</h3>
+            </div>
+            
+            <div class="question-box">
+                <h3>Is K+ <3.5 mEq/L?</h3>
+                <button class="yes-btn" onclick="showSection('low-k')">YES - Low K+</button>
+                <button class="no-btn" onclick="showSection('normal-k')">NO - K+ ≥3.5</button>
+            </div>
+        </div>
+
+        <div id="low-k" class="section hidden">
+            <div class="critical-box">
+                <h2>⚠️ CRITICAL: LOW POTASSIUM</h2>
+                <ul>
+                    <li><strong>HOLD ALL INSULIN</strong></li>
+                    <li>Give 40 mEq KCl IV over 1 hour</li>
+                    <li>Recheck K+ in 2 hours</li>
+                    <li>Only start insulin when K+ ≥3.5</li>
+                </ul>
+            </div>
+            <button onclick="showSection('icu-insulin')">Continue when K+ corrected</button>
+        </div>
+
+        <div id="normal-k" class="section hidden">
+            <div class="success-box">
+                <h3>K+ adequate - Proceed with insulin</h3>
+                <ul>
+                    <li>K+ 3.5-5.0: Add 20-40 mEq/L to IV fluids</li>
+                    <li>K+ >5.0: No supplementation needed</li>
+                </ul>
+            </div>
+            <button onclick="showSection('icu-insulin')">Continue to Insulin Protocol</button>
+        </div>
+
+        <div id="icu-insulin" class="section hidden">
+            <div class="action-box">
+                <h2>ICU INSULIN PROTOCOL</h2>
+                <ul>
+                    <li>Start IV insulin: 0.1 units/kg/hr (max 10 units/hr)</li>
+                    <li>If glucose >500: Use fixed rate, check serum q2h</li>
+                    <li>EPIC targets:
+                        <ul>
+                            <li>Standard DKA: 140-180 mg/dL</li>
+                            <li>Pregnant: 100-140 mg/dL</li>
+                            <li>Euglycemic: 100-140 mg/dL</li>
+                            <li>HHS: 200-250 mg/dL</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <h3>Fluid Management:</h3>
+                <div class="dose-calc">
+                    <strong>Calculate Corrected Na = Measured Na + 2 × [(glucose/100) - 1]</strong><br><br>
+                    While glucose >250:<br>
+                    • Corrected Na <135: NS at 100-250 mL/hr<br>
+                    • Corrected Na ≥135: ½NS at 100-250 mL/hr<br><br>
+                    When glucose ≤250:<br>
+                    • Poor PO: D5NS at 100-250 mL/hr<br>
+                    • Taking PO: D5½NS at 100-250 mL/hr
+                </div>
+                
+                <h3>Monitoring:</h3>
+                <ul>
+                    <li>POC glucose q1h</li>
+                    <li>VBG + BMP q4-6h</li>
+                    <li>BHB q4-6h</li>
+                    <li>K+ q2h if <4.0, q4-6h if ≥4.0</li>
+                </ul>
+            </div>
+            <button onclick="showSection('icu-resolution')">Check Resolution Criteria</button>
+        </div>
+
+        <div id="icu-resolution" class="section hidden">
+            <div class="question-box">
+                <h2>Resolution Check</h2>
+                <h3>Does patient meet ALL resolution criteria?</h3>
+                <ul>
+                    <li>pH ≥7.3</li>
+                    <li>Bicarbonate ≥15</li>
+                    <li>Anion gap ≤18</li>
+                    <li>BHB <1</li>
+                    <li>Hemodynamically stable × 6 hours</li>
+                    <li>Mental status at baseline</li>
+                </ul>
+                <button class="yes-btn" onclick="showSection('transition')">YES - Ready for transition</button>
+                <button class="no-btn" onclick="showSection('continue-icu')">NO - Continue ICU protocol</button>
+            </div>
+        </div>
+
+        <div id="transition" class="section hidden">
+            <div class="success-box">
+                <h2>ICU to Floor Transition</h2>
+                <ol>
+                    <li>Calculate SubQ dose:
+                        <ul>
+                            <li>Simple: Glargine 0.25 units/kg</li>
+                            <li>Or if IV stable × 6hrs:
+                                <ul>
+                                    <li>ON dextrose: Glargine = avg rate × 10</li>
+                                    <li>NO dextrose: Glargine = avg rate × 20</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>Give glargine SubQ</li>
+                    <li><strong>CRITICAL: OVERLAP 3 HOURS</strong></li>
+                    <li>Stop IV after 3-hour overlap</li>
+                    <li>Transfer to floor</li>
+                    <li>Check BMP, VBG, BHB in 6-8 hours</li>
+                </ol>
+            </div>
+            <button class="reset-btn" onclick="reset()">Start Over</button>
+        </div>
+
+        <div id="continue-icu" class="section hidden">
+            <div class="action-box">
+                <h3>Continue ICU Management</h3>
+                <p>Reassess every 4-6 hours<br>
+                Continue current protocol<br>
+                Consider endocrine consult if not improving</p>
+            </div>
+            <button class="reset-btn" onclick="reset()">Start Over</button>
+        </div>
+
+        <div id="moderate-pathway" class="section hidden">
+            <div class="action-box">
+                <h2>MODERATE DKA - ED/Floor Attempt</h2>
+                <ul>
+                    <li>SubQ glargine 0.25-0.3 units/kg</li>
+                    <li>SubQ insulin protocol:
+                        <ul>
+                            <li>Glucose <250: Lispro 0.1 units/kg q4h</li>
+                            <li>Glucose ≥250: Lispro 0.2 units/kg q4h</li>
+                        </ul>
+                    </li>
+                    <li>Monitor glucose q1-2h</li>
+                    <li>Repeat labs in 2-4 hours</li>
+                </ul>
+            </div>
+            
+            <div class="question-box">
+                <h3>At 4 hours: Are labs improving AND patient stable?</h3>
+                <button class="yes-btn" onclick="showSection('floor-admit')">YES - Admit to floor</button>
+                <button class="no-btn" onclick="showSection('upgrade-icu')">NO - Upgrade to ICU</button>
+            </div>
+        </div>
+
+        <div id="mild-pathway" class="section hidden">
+            <div class="success-box">
+                <h2>MILD DKA - Floor Management</h2>
+                <ul>
+                    <li>SubQ glargine 0.25-0.3 units/kg</li>
+                    <li>Start D5-containing fluids upfront</li>
+                    <li>SubQ protocol same as moderate</li>
+                    <li>Check glucose q2h × 3, then q4h</li>
+                    <li>Repeat labs at 2-4 hours</li>
+                </ul>
+                <p><strong>Disposition:</strong> ED observation or floor admission based on other needs</p>
+            </div>
+            <button onclick="showSection('floor-admit')">Continue to Floor Protocol</button>
+        </div>
+
+        <div id="floor-admit" class="section hidden">
+            <div class="action-box">
+                <h2>FLOOR MANAGEMENT</h2>
+                
+                <h3>Patient EATING:</h3>
+                <ul>
+                    <li>Glargine 0.25 units/kg daily</li>
+                    <li>Lispro 0.05 units/kg TID with meals</li>
+                    <li>Correction scale 2:50 AC/HS</li>
+                    <li>Check glucose AC/HS</li>
+                </ul>
+                
+                <h3>Patient NPO:</h3>
+                <ul>
+                    <li>Glargine 0.25 units/kg daily</li>
+                    <li>Correction scale 2:50 q4h</li>
+                    <li>Continue D5½NS at 75-100 mL/hr</li>
+                    <li>Check glucose q4h</li>
+                </ul>
+                
+                <div class="critical-box">
+                    <h3>Watch for Deterioration (q8-12h):</h3>
+                    <ul>
+                        <li>pH drops <7.3</li>
+                        <li>Bicarb drops <15</li>
+                        <li>BHB rises >2</li>
+                        <li>New confusion</li>
+                        <li>Hemodynamically unstable</li>
+                    </ul>
+                    <p>If ANY occur → Floor Rescue Protocol → Consider ICU transfer</p>
+                </div>
+            </div>
+            <button class="reset-btn" onclick="reset()">Start Over</button>
+        </div>
+
+        <div id="upgrade-icu" class="section hidden">
+            <div class="critical-box">
+                <h2>UPGRADE TO ICU</h2>
+                <p>Patient not improving on SubQ protocol<br>
+                Transfer to ICU for IV insulin protocol</p>
+            </div>
+            <button onclick="showSection('icu-pathway')">Go to ICU Protocol</button>
+        </div>
+
+        <div id="consult-box" style="position: fixed; bottom: 20px; right: 20px; background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">
+            <strong>Consults:</strong><br>
+            <span class="phone">Diabetes Fellow: 31863</span><br>
+            <span class="phone">OB (if pregnant): 39034</span>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.add('hidden'));
+            
+            // Show the selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function reset() {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.add('hidden'));
+            
+            // Show start section
+            document.getElementById('start').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
